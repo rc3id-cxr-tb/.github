@@ -1,0 +1,47 @@
+name: Organization Hygiene CI
+
+on:
+  pull_request:
+  push:
+    branches: [main]
+
+permissions:
+  contents: read
+
+jobs:
+  hygiene:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Check YAML syntax and hygiene
+        run: |
+          python3 - <<'PY'
+          import pathlib, re, sys, yaml
+
+          root = pathlib.Path(".")
+          errors = []
+
+          for path in list(root.rglob("*.yml")) + list(root.rglob("*.yaml")):
+              try:
+                  yaml.safe_load(path.read_text(encoding="utf-8"))
+              except Exception as exc:
+                  errors.append(f"Invalid YAML in {path}: {exc}")
+
+          forbidden = [
+              re.compile(r"/home/[a-zA-Z0-9_-]+/"),
+              re.compile(r"C:\\\\Users\\\\"),
+              re.compile(r"rclone-[a-zA-Z0-9_-]+\.conf"),
+          ]
+          for path in root.rglob("*"):
+              if not path.is_file() or ".git" in path.parts or path.name == "ci.yml":
+                  continue
+              text = path.read_text(encoding="utf-8", errors="ignore")
+              for pat in forbidden:
+                  if pat.search(text):
+                      errors.append(f"Forbidden local path or config pattern in {path}")
+
+          if errors:
+              print("\n".join(errors), file=sys.stderr)
+              sys.exit(1)
+          print("Hygiene checks passed.")
+          PY
