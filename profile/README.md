@@ -6,7 +6,7 @@ Research organization for chest X-ray tuberculosis segmentation, evaluation, and
 
 | Repository | Scope |
 |---|---|
-| [timika30k-dataset](https://github.com/rc3id-cxr-tb/timika30k-dataset) | Reproducibility pipeline for Timika-30K assembly, splits, and quality checks |
+| [bone-suppression-segmentation](https://github.com/rc3id-cxr-tb/bone-suppression-segmentation) | Timika-30K dataset pipeline and BSML-Net bone-suppressed masked-loss segmentation |
 | [bone-suppression-inference](https://github.com/rc3id-cxr-tb/bone-suppression-inference) | Batch bone suppression inference for frontal chest radiographs |
 | [ark-inference](https://github.com/rc3id-cxr-tb/ark-inference) | Multi-label chest X-ray inference using Ark+ Swin-Large 768 |
 | [research-cxr-localization](https://github.com/rc3id-cxr-tb/research-cxr-localization) | Chest X-ray tuberculosis detection and lesion localization |
